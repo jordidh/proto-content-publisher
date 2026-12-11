@@ -1,0 +1,27 @@
+[project]
+name = "content_publisher"
+version = "0.2.0"
+description = "content-publisher using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[tools,anthropic]>=1.15.51,<2.0.0",
+    "markdown>=3.10.3",
+    "pdfplumber>=0.11.10",
+    "python-dotenv>=1.2.4",
+    "requests-oauthlib>=2.0.0",
+]
+
+[project.scripts]
+kickoff = "content_publisher.main:kickoff"
+run_crew = "content_publisher.main:kickoff"
+plot = "content_publisher.main:plot"
+run_with_trigger = "content_publisher.main:run_with_trigger"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "flow"
+project_id = "272222a2-0975-4b6e-8346-9857a16c62fe"

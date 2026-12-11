@@ -1,0 +1,55 @@
+research_section:
+  description: >
+    Read the book section about the bell tower of {municipality} ({parish}),
+    PDF pages {pages}, with the book section reader tool.
+
+    Report the text as printed. Decide whether it holds enough material for
+    a web post of at least {min_words} words.
+  expected_output: >
+    A BookSection: the page range, the section text, enough_material (true
+    or false) and a one-sentence reason.
+  agent: book_researcher
+
+draft_post:
+  description: >
+    Write a Catalan web post about the bell tower of {municipality}
+    ({parish}), using only the book section from the previous task.
+
+    Requirements:
+    - Language: Catalan
+    - At least {min_words} words in body_markdown
+    - Only facts from the book section; paraphrase, do not copy long passages
+    - Credit the book as the source, with the PDF pages it comes from
+    - Mark where the two photos go with [[IMAGE_1]] and [[IMAGE_2]]
+    - Do not write a links section; the links are added later
+  expected_output: >
+    A WebPost: a Catalan title and the body in markdown.
+  agent: post_writer
+
+fact_check:
+  description: >
+    Take each factual claim in the draft (dates, names, heights, materials,
+    events, attributions) and check it against the book section from the
+    first task.
+
+    For each claim, say whether the section supports it and quote the exact
+    evidence. Set all_supported to true only if every claim is supported.
+    Do not edit the draft.
+  expected_output: >
+    A FactCheckReport with one entry per claim, all_supported, and a
+    one-sentence summary.
+  agent: fact_checker
+
+write_social:
+  description: >
+    Write two messages about the web post, in Catalan.
+
+    1. x_text: at most 280 characters including the link. Write [POST_URL]
+       where the link goes. A link counts as 23 characters.
+    2. instagram_caption: a short caption with [POST_URL] for the link. It
+       goes with one image.
+
+    Use only facts from the web post.
+  expected_output: >
+    A SocialMessages object with x_text and instagram_caption.
+  agent: social_writer
